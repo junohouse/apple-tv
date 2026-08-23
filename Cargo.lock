@@ -127,7 +127,7 @@ dependencies = [
 [[package]]
 name = "driver-sdk"
 version = "0.15.1"
-source = "git+https://github.com/junohouse/driver-sdk?branch=main#9ff87b0e267e536e45dc48bc56a8bda4c787a2c1"
+source = "git+https://github.com/junohouse/driver-sdk?branch=main#094f998871019f741894e48509ed3f4a988dddbc"
 dependencies = [
  "serde",
  "serde_json",
