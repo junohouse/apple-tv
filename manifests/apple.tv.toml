@@ -37,7 +37,6 @@ capabilities = { has_transport = true, has_dpad = true, has_apps = true, has_dee
 # subscription only delivers anything while the socket is up.
 [[transport]]
 kind = "network"
-discovery = "mdns"
 keepalive = true
 binary = true
 
