@@ -39,8 +39,10 @@ capabilities = { has_transport = true, has_dpad = true, has_apps = true, has_dee
 #
 # `keepalive` because the session is the point. Pair Verify costs two round trips, and an event
 # subscription only delivers anything while the socket is up.
-[[transport]]
+[[control]]
+id = 1
 kind = "network"
+name = "Companion link"
 keepalive = true
 binary = true
 
