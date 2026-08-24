@@ -3,6 +3,15 @@ id = "apple.tv.ir"
 name = "Apple TV (IR)"
 manufacturer = "Apple"
 version = "1.0.0"
+# The same box as `apple.tv`, over an emitter instead of the Companion link. One product with
+# two ways in, not two products: a catalog listing both as siblings puts two nearly identical
+# rows in front of somebody before they know there is a choice to make. The choice happens when
+# it is added, which is where the answer matters — this flow asks which emitter port is pointed
+# at the box, and the network one pairs and shows a code on the television.
+#
+# Discovery never asks: an Apple TV heard over mDNS was heard on the network, so the network
+# driver is the one that gets set up.
+variant_of = "apple.tv"
 # No code at all. Everything this driver does is in `commands.toml`, which is why an IR-only
 # house never maps the Companion plugin its sibling needs — see the package loader.
 runtime = "declarative"
