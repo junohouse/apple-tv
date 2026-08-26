@@ -2,6 +2,10 @@
 id = "apple.tv.ir"
 name = "Apple TV (IR)"
 manufacturer = "Apple"
+# The maker's mark, linked and never copied — this package ships no Apple artwork. Core
+# dereferences it once for the whole house (`GET /artwork?driver=<id>`) and every screen
+# draws the same picture: the phone, the on-screen display and the wall panel.
+icon = "https://www.apple.com/apple-touch-icon.png"
 version = "1.0.0"
 # The same box as `apple.tv`, over an emitter instead of the Companion link. One product with
 # two ways in, not two products: a catalog listing both as siblings puts two nearly identical

@@ -2,6 +2,10 @@
 id = "apple.tv"
 name = "Apple TV"
 manufacturer = "Apple"
+# The maker's mark, linked and never copied — this package ships no Apple artwork. Core
+# dereferences it once for the whole house (`GET /artwork?driver=<id>`) and every screen
+# draws the same picture: the phone, the on-screen display and the wall panel.
+icon = "https://www.apple.com/apple-touch-icon.png"
 version = "1.0.0"
 runtime = "wasm"
 # What this driver is worth hearing when nothing is wrong. Declaring it is also what lets an
