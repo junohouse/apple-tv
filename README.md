@@ -10,7 +10,7 @@ One product, two ways in. The package carries both and setup asks which.
 | **open a title** | **yes** | no |
 | d-pad, play/pause, menu | yes | yes |
 | volume | up/down, over HDMI-CEC | no |
-| hold a key (ramp) | arrows and volume | arrows |
+| hold a key (ramp) | arrows and volume | no — repeated presses |
 
 An IR-only install never loads the plugin — the package loader builds each driver from the
 runtime its own manifest declares.
@@ -51,15 +51,19 @@ than quietly doing something else.
 `hold {what}` and `release` bracket a ramp — a keypad's `held`/`released` drives them directly.
 Tapping `down` forty times is a different gesture from holding it, and both ends of the driver
 treat it that way: over the network a hold is a press with no release, so tvOS repeats on its
-own; over IR it is `start_repeat`, so the emitter keeps the carrier up rather than re-sending
-frames.
+own.
+
+The IR driver does not offer it. Over IR a hold is `start_repeat`, and a driver cannot see
+whether the emitter it is wired to has one — an openHC controller's ports do not
+(`supports_repeat = false`). Offering `hold` there would put a gesture in front of somebody and
+then refuse it, so over IR a held arrow is repeated presses.
 
 One key at a time. A second `hold` lets go of the first — two keys down at once is a state
 nothing can get out of, and on volume it runs to the top of the range.
 
 Each variant is only *offered* the keys it has. `hold`'s `what` is gated per value by the
-capability that provides it, so the assistant and the validation gate both see arrows only on
-the IR driver, and arrows plus volume on the network one. Neither is offered a scan key,
+capability that provides it, so the assistant and the validation gate see arrows plus volume
+on the network driver. It is not offered a scan key,
 because tvOS has none — scrubbing *is* a hold of left or right, and aliasing it to something
 that moves the wrong way would be worse than not having it.
 
