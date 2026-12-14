@@ -41,6 +41,12 @@ ed25519-dalek = { version = "2", default-features = false, features = ["rand_cor
 x25519-dalek = { version = "2", default-features = false, features = ["static_secrets"] }
 rand_core = { version = "0.6", features = ["getrandom"] }
 
+# `tests/ir.rs` drives `apple.tv.ir` into a fake emitter with the SDK's `ir::Rig`, which is
+# behind the `pack` feature. Only the tests turn it on; the driver itself builds without it.
+[dev-dependencies]
+driver-sdk = { git = "https://github.com/junohouse/driver-sdk", branch = "main", features = ["pack"] }
+serde_json = "1"
+
 # Its own repo, so its own workspace root. Without this, a checkout sitting inside another
 # workspace is claimed by that workspace and refuses to build.
 [workspace]

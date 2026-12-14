@@ -29,12 +29,16 @@ log_level = "info"
 # one. Declaring either would put "play Severance" in front of somebody and then do nothing.
 #
 # `has_search` is gone for the same reason: over IR there is no way to type.
+#
+# No `has_hold` either. A driver cannot see whether the emitter it is wired to can keep a key
+# down, and an openHC controller's ports cannot (`supports_repeat = false`): `hold` would be
+# offered and then refused. A held arrow arrives as repeated presses.
 [[proxy]]
 id = 1
 type = "media_player"
 primary = true
 name = "Apple TV"
-capabilities = { has_transport = true, has_dpad = true, has_hold = true, is_video_source = true, is_audio_source = true }
+capabilities = { has_transport = true, has_dpad = true, is_video_source = true, is_audio_source = true }
 
 # An emitter, wired by the installer to whichever port is pointed at the box. Everything above
 # resolves to a code name and core hands the port the payload — so this works the same on a
